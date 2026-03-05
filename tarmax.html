@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TARMAX AI Predictor</title>
+<style>
+body{
+font-family: Arial;
+background:#0b0f2a;
+color:white;
+text-align:center;
+}
+
+.box{
+background:#111642;
+padding:20px;
+margin:20px;
+border-radius:10px;
+}
+
+button{
+padding:10px 20px;
+background:#00ffa6;
+border:none;
+border-radius:5px;
+font-size:18px;
+}
+
+input{
+padding:10px;
+width:300px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>TARMAX Pattern Predictor</h1>
+
+<div class="box">
+
+<p>Enter Last Results (example: 5,2,0,7,8,6)</p>
+
+<input id="data" placeholder="Enter numbers">
+
+<br><br>
+
+<button onclick="predict()">Predict</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+function predict(){
+
+let input=document.getElementById("data").value;
+
+let arr=input.split(",").map(Number);
+
+let big=0;
+let small=0;
+
+for(let i=0;i<arr.length;i++){
+
+if(arr[i]>=5){
+big++;
+}else{
+small++;
+}
+
+}
+
+let prediction="";
+
+if(big>small){
+prediction="SMALL";
+}else{
+prediction="BIG";
+}
+
+document.getElementById("result").innerHTML=
+"Prediction : "+prediction;
+
+}
+
+</script>
+
+</body>
+</html>
